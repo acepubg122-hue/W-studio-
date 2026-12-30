@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTGEN AI Game Studio</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--text:#eef4ff;--muted:#9aabc5;--blue:#5b8cff;--cyan:#54d9ed;--green:#55d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#1b3260 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;color:white;background:linear-gradient(135deg,#477cff,#7658ed);font-weight:700}
+button.secondary{background:#202d44;border:1px solid var(--line);color:#dce7fa}button:disabled{opacity:.5;cursor:not-allowed}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#0b1220dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#58d9ed,#5b70ff);display:grid;place-items:center;color:#07101e;font-size:20px}.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:2px}
+.status{color:var(--green);font-size:12px}.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 66px)}
+aside{padding:20px 14px;border-right:1px solid var(--line);background:#0c1423}.navlabel{font-size:10px;color:#7185a5;letter-spacing:1.6px;margin:18px 10px 8px}.nav{width:100%;text-align:left;background:transparent;color:#aebdd4;font-weight:600;margin:3px 0}.nav.active,.nav:hover{background:#1b2b47;color:white}.nav span{display:inline-block;width:25px}
+main{padding:26px;max-width:1300px;width:100%;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.welcome h1{font-size:clamp(25px,4vw,36px);margin:5px 0}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 24px}.stat,.panel{background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:16px;padding:17px}.stat strong{font-size:23px;display:block;margin-top:8px}.stat small{color:var(--muted)}
+.workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel h2{font-size:17px;margin:0 0 6px}.panel p{font-size:13px;color:var(--muted);margin:0 0 15px}.fieldlabel{display:block;color:#b9c9e2;font-size:12px;font-weight:700;margin:14px 0 7px}
+textarea,input,select{width:100%;background:#0a1220;color:var(--text);border:1px solid #2b3c58;border-radius:10px;padding:12px;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--blue)}textarea{min-height:125px;resize:vertical;line-height:1.5}#code{font:12px/1.6 ui-monospace,monospace;min-height:210px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.row button{flex:1}
+.preview{min-height:245px;border-radius:13px;border:1px solid #2b4263;background:radial-gradient(ellipse at 50% 70%,#1b4770 0,#12223b 40%,#09111e 75%);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.preview:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 94%,#274567 95%),linear-gradient(90deg,transparent 94%,#274567 95%);background-size:28px 28px;opacity:.3;transform:perspective(220px) rotateX(55deg) scale(1.7) translateY(28px)}
+.previewcontent{position:relative}.cube{font-size:55px;filter:drop-shadow(0 10px 18px #0009)}.preview h3{margin:6px}.preview p{margin:5px 0;color:#a8bedb}
+.projectlist{display:grid;gap:9px}.project{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0d1727}.project b{font-size:13px}.project small{display:block;color:var(--muted);margin-top:3px}
+.notice{margin-top:14px;border:1px solid #6b5429;background:#2b2416;color:#f5d99a;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.5}
+#message{margin-top:12px;color:var(--green);font-size:13px;min-height:20px}.hidden{display:none}
+footer{color:#7185a5;font-size:11px;text-align:center;padding:22px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;gap:5px;overflow:auto;padding:9px;border-right:0;border-bottom:1px solid var(--line)}.navlabel{display:none}.nav{white-space:nowrap;width:auto;padding:9px 11px}.workspace{grid-template-columns:1fr}main{padding:17px}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}}
+@media(max-width:480px){header{padding:0 12px}.brand{font-size:13px}.status{font-size:10px}.welcome{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(3,1fr)}.stat small{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">✦</div><div>NEXTGEN <small>AI GAME STUDIO</small></div></div>
+  <div class="status">● STUDIO READY</div>
+</header>
+<div class="layout">
+<aside>
+  <div>
+    <div class="navlabel">WORKSPACE</div>
+    <button class="nav active" data-view="builder"><span>✦</span> AI Builder</button>
+    <button class="nav" data-view="projects"><span>▦</span> My Games</button>
+    <button class="nav" data-view="code"><span>⌘</span> Code Editor</button>
+    <div class="navlabel">TOOLS</div>
+    <button class="nav" data-view="export"><span>⇧</span> Export Games</button>
+  </div>
+</aside>
+<main>
+<section id="builder">
+  <div class="welcome"><div><div class="eyebrow">YOUR IDEAS. AI-POWERED WORLDS.</div><h1>Build your next big game.</h1><div class="muted">Describe your vision or add code. Your studio starts here.</div></div><button id="newProject">＋ New project</button></div>
+  <div class="cards">
+    <div class="stat"><small>YOUR PROJECTS</small><strong id="projectCount">0</strong></div>
+    <div class="stat"><small>BUILD TARGETS</small><strong>2</strong></div>
+    <div class="stat"><small>ENGINE STATUS</small><strong style="color:var(--green);font-size:16px">Ready</strong></div>
+  </div>
+  <div class="workspace">
+    <div class="panel">
+      <h2>✦ AI Game Builder</h2><p>Tell the studio what you want to create.</p>
+      <label class="fieldlabel" for="gameName">GAME NAME</label><input id="gameName" placeholder="e.g. Neon City Stories" value="My Open World Game">
+      <label class="fieldlabel" for="prompt">DESCRIBE YOUR GAME</label>
+      <textarea id="prompt" placeholder="Example: Create an open-world city adventure with a large downtown, drivable cars, pedestrians, missions, a day/night cycle and realistic lighting.">Create an open-world 3D city adventure with roads, buildings, cars, characters and a day/night cycle.</textarea>
+      <label class="fieldlabel" for="target">BUILD TARGET</label>
+      <select id="target"><option>PC (Windows)</option><option>Android</option><option>PC + Android</option></select>
+      <label class="fieldlabel" for="codeInput">ADD YOUR CODE (OPTIONAL)</label>
+      <textarea id="codeInput" style="min-height:90px;font:12px ui-monospace,monospace" placeholder="// Paste your game code here..."></textarea>
+      <div class="row"><button id="buildBtn">✦ Prepare game</button><button class="secondary" id="saveBtn">Save project</button></div>
+      <div id="message" aria-live="polite"></div>
+      <div class="notice">Prototype note: this starter version saves projects in this browser and demonstrates the workflow. A real AI build requires connecting an AI service and a 3D engine/build server.</div>
+    </div>
+    <div class="panel">
+      <h2>Game preview</h2><p>Your scene preview will appear here.</p>
+      <div class="preview"><div class="previewcontent"><div class="cube">🏙️</div><h3 id="previewName">My Open World Game</h3><p id="previewStatus">Your world is waiting to be built.</p></div></div>
+      <label class="fieldlabel">RECENT PROJECTS</label><div class="projectlist" id="recentList"><div class="project"><div><b>No projects yet</b><small>Create your first game project.</small></div><span>＋</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="projects" class="hidden">
+ <div class="welcome"><div><div class="eyebrow">YOUR WORK</div><h1>My Games</h1><div class="muted">Projects saved in this browser.</div></div><button onclick="showView('builder')">＋ Create game</button></div>
+ <div class="panel"><div class="projectlist" id="allProjects"><p>No saved projects yet.</p></div></div>
+</section>
+<section id="code" class="hidden">
+ <div class="welcome"><div><div class="eyebrow">DEVELOPER TOOLS</div><h1>Code Editor</h1><div class="muted">Add or edit source code for your game project.</div></div></div>
+ <div class="panel"><label class="fieldlabel" for="code">GAME SOURCE CODE</label><textarea id="code" spellcheck="false" placeholder="// Paste JavaScript or game-engine code here..."></textarea><div class="row"><button id="copyCode" class="secondary">Copy code</button><button onclick="showView('builder')">Back to AI Builder</button></div><div id="codeMessage"></div></div>
+</section>
+<section id="export" class="hidden">
+ <div class="welcome"><div><div class="eyebrow">SHARE YOUR CREATION</div><h1>Export Games</h1><div class="muted">Choose where your finished game should run.</div></div></div>
+ <div class="panel"><h2>Build destinations</h2><p>Export becomes available after a real engine and build pipeline are connected.</p><div class="projectlist"><div class="project"><div><b>Windows PC</b><small>Desktop game package</small></div><span>Coming soon</span></div><div class="project"><div><b>Android</b><small>Android game package</small></div><span>Coming soon</span></div></div><div class="notice">This starter interface does not yet compile executable games. The next step is integrating a 3D engine such as Godot or Unity and a secure build service.</div></div>
+</section>
+<footer>NEXTGEN AI GAME STUDIO · Starter prototype</footer>
+</main>
+</div>
+<script>
+const KEY='nextgen-studio-projects';
+let projects=[];
+try{projects=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){projects=[]}
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(projects));renderProjects()}
+function showView(view){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(view).classList.remove('hidden');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===view))}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function readForm(){return {id:Date.now(),name:$('gameName').value.trim()||'Untitled Game',prompt:$('prompt').value.trim(),target:$('target').value,code:$('codeInput').value,updated:new Date().toLocaleString()}}
+function saveProject(){const p=readForm();const index=projects.findIndex(x=>x.name===p.name);if(index>=0){p.id=projects[index].id;projects[index]=p}else projects.unshift(p);persist();$('message').textContent='✓ Project saved in this browser.';$('previewName').textContent=p.name}
+function renderProjects(){ $('projectCount').textContent=projects.length;const make=p=>`<div class="project"><div><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.target)} · ${escapeHtml(p.updated||'Saved')}</small></div><button class="secondary openProject" data-id="${p.id}">Open</button></div>`;$('recentList').innerHTML=projects.length?projects.slice(0,3).map(make).join(''):'<div class="project"><div><b>No projects yet</b><small>Create your first game project.</small></div><span>＋</span></div>';$('allProjects').innerHTML=projects.length?projects.map(make).join(''):'<p>No saved projects yet.</p>';document.querySelectorAll('.openProject').forEach(b=>b.onclick=()=>loadProject(Number(b.dataset.id)))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadProject(id){const p=projects.find(x=>x.id===id);if(!p)return;$('gameName').value=p.name;$('prompt').value=p.prompt;$('target').value=p.target;$('codeInput').value=p.code;$('code').value=p.code;showView('builder');$('message').textContent='Project loaded.'}
+$('saveBtn').onclick=saveProject;$('newProject').onclick=()=>{$('gameName').value='New Game Project';$('prompt').value='';$('codeInput').value='';$('message').textContent='New project ready.';showView('builder')};
+$('buildBtn').onclick=()=>{const name=$('gameName').value.trim()||'Untitled Game';$('previewName').textContent=name;$('previewStatus').textContent='Project brief prepared';$('message').textContent='✓ Game brief prepared. Connect an AI model and 3D build engine to generate the playable game.';saveProject()};
+$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('codeMessage').textContent='Code copied.'}catch(e){$('codeMessage').textContent='Select the code and copy it manually.'}};
+$('codeInput').addEventListener('input',()=>{$('code').value=$('codeInput').value});
+renderProjects();
+</script>
+</body></html>
